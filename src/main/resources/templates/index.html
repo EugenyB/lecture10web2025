@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}" type="text/css">
+</head>
+<body>
+<div class="container">
+    <h1>Calculator</h1>
+    <form th:action="@{/calculate}" method="post" th:object="${form}">
+        <div class="row">
+            <label for="left">First number</label>
+            <input id="left" type="text" th:field="*{left}" placeholder="First number">
+        </div>
+        <div class="row">
+            <label for="right">Second number</label>
+            <input id="right" type="text" th:field="*{right}" placeholder="Second number">
+        </div>
+        <div class="row operations">
+            <button type="submit" name="operation" value="add">+</button>
+            <button type="submit" name="operation" value="subtract">-</button>
+            <button type="submit" name="operation" value="multiply">*</button>
+            <button type="submit" name="operation" value="divide">÷</button>
+            <button type="submit" name="operation" value="reminder">%</button>
+            <button type="submit" name="operation" value="clear" class="danger">Clear</button>
+        </div>
+        <div class="row">
+            <label for="result">Result</label>
+            <input id="result" type="text" th:field="*{result}" readonly>
+        </div>
+    </form>
+</div>
+</body>
+</html>
